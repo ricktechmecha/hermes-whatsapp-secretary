@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Lanza el bridge de WhatsApp (lharries/whatsapp-mcp) para el Numero B.
+# Recompila si el binario no existe. Pensado para correr bajo systemd --user.
+set -euo pipefail
+
+export PATH="$HOME/.local/go/bin:$PATH"
+export GOPATH="${GOPATH:-$HOME/go}"
+export CGO_ENABLED=1
+
+BRIDGE_DIR="/home/lety/Documentos/hermes/whatsapp-mcp/whatsapp-bridge"
+cd "$BRIDGE_DIR"
+
+if [[ ! -x ./whatsapp-bridge ]]; then
+  echo "Binario no encontrado, compilando..."
+  go build -o whatsapp-bridge .
+fi
+
+exec ./whatsapp-bridge
